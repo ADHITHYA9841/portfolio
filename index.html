@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mangalampeta Adhithya | Premium Portfolio</title>
+    <link rel="stylesheet" href="style.css?v=1.2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Stunning Preloader -->
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="loader-logo">ADHITHYA<span>.</span></div>
+            <div class="loader-bar-container">
+                <div class="loader-bar"></div>
+            </div>
+            <div class="loader-status">
+                <span class="status-text">INITIALIZING SYSTEM</span>
+                <span class="status-percent">0%</span>
+            </div>
+        </div>
+        <div class="loader-grid"></div>
+    </div>
+
+    <!-- 3D Background -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="logo" style="text-decoration: none;">ADHITHYA<span>.</span></a>
+            <div class="nav-links">
+                <a href="#hero">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#portfolio-projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0;">
+                <button id="theme-toggle" class="cyber-btn" style="border-radius: 50%; width: 45px; height: 45px; padding: 0; justify-content: center; cursor: pointer;">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                </button>
+                <button id="music-toggle" class="cyber-btn" style="border-radius: 50%; width: 45px; height: 45px; padding: 0; justify-content: center; cursor: pointer;">
+                    <i class="fas fa-volume-mute" id="music-icon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- UI Overlay -->
+    <main class="content-overlay">
+        
+        <!-- Hero Section -->
+        <section class="section" id="hero" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+            <div class="hero-content">
+                <p class="subtitle fade-in">WEB DEVELOPMENT . APP DEVELOPMENT . CYBER SECURITY</p>
+                <h1 class="title slide-up">MANGALAMPETA<br>ADHITHYA</h1>
+                <div class="typing-text fade-in">
+                    I am a <span id="typewriter"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section" id="about">
+            <div class="about-container" style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start;">
+                
+                <!-- Left: Profile Card -->
+                <div class="profile-card glass-card" style="text-align: center; padding: 3rem 2rem;">
+                    <div class="avatar-box" style="width: 200px; height: 200px; margin: 0 auto 2rem; border-radius: 24px; overflow: hidden; background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);">
+                        <img src="profile.jpg" alt="Adhithya" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Mangalampeta Adhithya</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.5rem;">Developer · CyberSecurity Student</p>
+                    <p style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 2rem;"><i class="fas fa-map-marker-alt" style="color: var(--accent-orange);"></i> Kalakada, Andhra Pradesh</p>
+                    
+                    <div class="stats-grid-mini" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                        <div class="stat-mini">
+                            <span class="stat-num">12+</span>
+                            <span class="stat-label">SKILLS</span>
+                        </div>
+                        <div class="stat-mini">
+                            <span class="stat-num">6+</span>
+                            <span class="stat-label">PROJECTS</span>
+                        </div>
+                        <div class="stat-mini">
+                            <span class="stat-num">2+</span>
+                            <span class="stat-label">YEARS EXP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Content & Info Grid -->
+                <div class="about-content-wrapper">
+                    <span class="badge" style="background: rgba(249, 115, 22, 0.1); color: var(--accent-orange); padding: 5px 15px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; border: 1px solid var(--accent-orange);">ABOUT ME</span>
+                    <h2 style="font-size: clamp(2.5rem, 4vw, 3.5rem); margin: 1.5rem 0 2rem; line-height: 1.2;">Code. <span style="color: var(--accent-orange);">Create.</span> Connect.</h2>
+                    
+                    <div class="bio-content" style="margin-bottom: 3rem;">
+                        <p>I am a <span class="highlight">Cyber Security student</span> at Kalasalingam Academy of Research and Education and <span class="highlight">Technical Lead at OWASP KARE</span>, based in Kalakada.</p>
+                        <p>Passionate about cyber security, AI, and Android development, I specialize in <span class="highlight">threat intelligence, ethical hacking</span>, and building real-world applications using Java and Python.</p>
+                        <p>I have developed projects including <span class="highlight">Health Connect, Weather Flow, and an AI Document Summarizer</span>, while actively participating in hackathons, CTFs, and cyber security competitions.</p>
+                    </div>
+
+                    <div class="info-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div class="info-box-new">
+                            <i class="fas fa-globe-asia" style="color: #4ade80;"></i>
+                            <div class="info-text">
+                                <span class="side-heading">Location</span>
+                                <span class="info-desc">Kalakada, AP</span>
+                            </div>
+                        </div>
+                        <div class="info-box-new">
+                            <i class="fas fa-university" style="color: #818cf8;"></i>
+                            <div class="info-text">
+                                <span class="side-heading">Education</span>
+                                <span class="info-desc">Kalasalingam Academy</span>
+                            </div>
+                        </div>
+                        <div class="info-box-new">
+                            <i class="fas fa-shield-alt" style="color: #38bdf8;"></i>
+                            <div class="info-text">
+                                <span class="side-heading">Role</span>
+                                <span class="info-desc">Technical Lead at OWASP KARE</span>
+                            </div>
+                        </div>
+                        <div class="info-box-new">
+                            <i class="fas fa-bolt" style="color: #f97316;"></i>
+                            <div class="info-text">
+                                <span class="side-heading">Focus</span>
+                                <span class="info-desc">Android and Web Development + Cyber Security</span>
+                            </div>
+                        </div>
+                        <div class="info-box-new">
+                            <i class="fas fa-language" style="color: #a855f7;"></i>
+                            <div class="info-text">
+                                <span class="side-heading">Languages I Speak</span>
+                                <span class="info-desc">Telugu, English, Hindi</span>
+                            </div>
+                        </div>
+                        <div class="info-box-new">
+                            <i class="fas fa-trophy" style="color: #fbbf24;"></i>
+                            <div class="info-text">
+                                <span class="side-heading">Achievements</span>
+                                <span class="info-desc">VCC Catalyst 2K26 • CodeBreach 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="section" id="skills">
+            <div class="glass-card">
+                <h2 class="section-title">My Arsenal</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-info">
+                            <span class="skill-name"><i class="fab fa-android" style="color: #3DDC84; margin-right: 10px;"></i> ANDROID DEVELOPMENT</span>
+                            <span class="skill-percent">95%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" data-percent="95%"></div></div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-info">
+                            <span class="skill-name"><i class="fab fa-python" style="color: #3776AB; margin-right: 10px;"></i> PYTHON</span>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" data-percent="90%"></div></div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-info">
+                            <span class="skill-name"><i class="fab fa-java" style="color: #F89820; margin-right: 10px;"></i> JAVA</span>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" data-percent="90%"></div></div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-info">
+                            <span class="skill-name"><i class="fas fa-shield-virus" style="color: #F43F5E; margin-right: 10px;"></i> CYBER THREAT INTEL</span>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" data-percent="90%"></div></div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-info">
+                            <span class="skill-name"><i class="fas fa-user-secret" style="color: #10B981; margin-right: 10px;"></i> ETHICAL HACKING</span>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" data-percent="85%"></div></div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-info">
+                            <span class="skill-name"><i class="fas fa-server" style="color: #8B5CF6; margin-right: 10px;"></i> SYS ADMIN</span>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" data-percent="80%"></div></div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-info">
+                            <span class="skill-name"><i class="fas fa-network-wired" style="color: #0078D4; margin-right: 10px;"></i> NETWORKING</span>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" data-percent="85%"></div></div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-info">
+                            <span class="skill-name"><i class="fab fa-docker" style="color: #2496ED; margin-right: 10px;"></i> DOCKER</span>
+                            <span class="skill-percent">75%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" data-percent="75%"></div></div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-info">
+                            <span class="skill-name"><i class="fas fa-database" style="color: #F59E0B; margin-right: 10px;"></i> SQL & DATABASES</span>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" data-percent="85%"></div></div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-info">
+                            <span class="skill-name"><i class="fab fa-github" style="color: #F05032; margin-right: 10px;"></i> GIT & GITHUB</span>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" data-percent="90%"></div></div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-info">
+                            <span class="skill-name"><i class="fas fa-microchip" style="color: #F97316; margin-right: 10px;"></i> IOT (INTERNET OF THINGS)</span>
+                            <span class="skill-percent">70%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" data-percent="70%"></div></div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-info">
+                            <span class="skill-name"><i class="fas fa-tools" style="color: #607D8B; margin-right: 10px;"></i> HARDWARE & SYSTEM MANAGEMENT</span>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" data-percent="80%"></div></div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-info">
+                            <span class="skill-name"><i class="fas fa-code" style="color: #E34F26; margin-right: 10px;"></i> WEB DEVELOPMENT</span>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" data-percent="80%"></div></div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-info">
+                            <span class="skill-name"><i class="fas fa-brain" style="color: #8E44AD; margin-right: 10px;"></i> AI & ML</span>
+                            <span class="skill-percent">75%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" data-percent="75%"></div></div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-info">
+                            <span class="skill-name"><i class="fab fa-figma" style="color: #F24E1E; margin-right: 10px;"></i> FIGMA</span>
+                            <span class="skill-percent">70%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" data-percent="70%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education & Experience -->
+        <section class="section" id="journey">
+            <div class="glass-card" style="width: 100%; max-width: 1200px;">
+                <span class="subtitle" style="font-size: 0.7rem; border: 1px solid var(--accent-orange); padding: 4px 12px; border-radius: 20px;">MY JOURNEY</span>
+                <h2 class="section-title" style="margin-top: 1rem;">Education & <span style="color: var(--accent-orange);">Experience</span></h2>
+                
+                <div class="dual-timeline" style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem;">
+                    <!-- Education Column -->
+                    <div class="timeline-column">
+                        <h3 style="margin-bottom: 2rem; font-size: 1.1rem; display: flex; align-items: center; gap: 0.8rem;">
+                            <i class="fas fa-graduation-cap" style="color: var(--accent-orange);"></i> Education
+                        </h3>
+                        <div class="journey-timeline">
+                            <div class="journey-item">
+                                <span class="time-tag">CURRENTLY PURSUING</span>
+                                <h4>Kalasalingam University</h4>
+                                <p class="role-tag">Cybersecurity & Computer Science</p>
+                                <p class="desc">Currently pursuing degree with focus on cybersecurity, full-stack development, and cloud computing. Active President of OWASP Kare chapter.</p>
+                            </div>
+                            <div class="journey-item">
+                                <span class="time-tag">INTERMEDIATE - TIRUPATHI</span>
+                                <h4>Sri Chaitanya Junior College</h4>
+                                <p class="role-tag">Tirupathi, Andhra Pradesh</p>
+                                <p class="desc">Completed intermediate education with strong foundation in Mathematics, Physics and Computer Science fundamentals.</p>
+                            </div>
+                            <div class="journey-item">
+                                <span class="time-tag">SSC - KALAKADA</span>
+                                <h4>Viswajyothi High School</h4>
+                                <p class="role-tag">Kalakada, Andhra Pradesh</p>
+                                <p class="desc">Completed SSC with excellent academic performance. Developed early interest in technology and programming.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Column -->
+                    <div class="timeline-column">
+                        <h3 style="margin-bottom: 2rem; font-size: 1.1rem; display: flex; align-items: center; gap: 0.8rem;">
+                            <i class="fas fa-briefcase" style="color: var(--accent-orange);"></i> Experience & Roles
+                        </h3>
+                        <div class="journey-timeline">
+                            <div class="journey-item">
+                                <span class="time-tag">PRESENT</span>
+                                <h4>Technical Lead — OWASP Kare</h4>
+                                <p class="role-tag">Open Web Application Security Project</p>
+                                <p class="desc">Leading the OWASP Kare student chapter — organizing workshops, CTF competitions, and spreading cyber awareness across the campus community.</p>
+                            </div>
+                            <div class="journey-item">
+                                <span class="time-tag">ONGOING</span>
+                                <h4>Android Developer</h4>
+                                <p class="role-tag">Android Studio & Android App Development</p>
+                                <p class="desc">Developing modern Android applications using Java and Android SDK with a focus on performance, scalability, and intuitive user experiences. Passionate about building responsive mobile apps with clean architecture, efficient backend integration, and attractive UI/UX design.</p>
+                            </div>
+                            <div class="journey-item">
+                                <span class="time-tag">ONGOING</span>
+                                <h4>UI/UX Designer & Editor</h4>
+                                <p class="role-tag">Creative Direction & Visual Design</p>
+                                <p class="desc">Creating visual content, UI mockups, and digital graphics using Adobe Photoshop. Also working as a video editor and content creator.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="section" id="portfolio-projects">
+            <div class="glass-card">
+                <h2 class="section-title">Projects</h2>
+                <div class="timeline">
+                    <!-- Project 1 -->
+                    <div class="timeline-item">
+                        <div class="project-card" style="padding: 2rem;">
+                            <h3 style="color: var(--accent-orange); margin-bottom: 0.5rem;">TransitGo – Smart Transportation</h3>
+                            <p style="color: #ccc; font-size: 0.7rem; letter-spacing: 0.1em; margin-bottom: 10px; text-transform: uppercase;">Android • Java • Firebase Auth</p>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">Streamlined travel management through real-time announcements and route coordination. Integrated Firebase Auth for secure login and built an intuitive offline-first Android UI.</p>
+                            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                <a href="https://github.com/ADHITHYA9841/TransitGo.git" target="_blank" class="cyber-btn">
+                                    <i class="fab fa-github"></i> VIEW REPO
+                                </a>
+                                <a href="https://transit-go-omega.vercel.app/" target="_blank" class="cyber-btn">
+                                    <i class="fas fa-external-link-alt"></i> LIVE DEMO
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project 2 -->
+                    <div class="timeline-item">
+                        <div class="project-card" style="padding: 2rem;">
+                            <h3 style="color: var(--accent-orange); margin-bottom: 0.5rem;">Health Connect – Wellness Assistant</h3>
+                            <p style="color: #ccc; font-size: 0.7rem; letter-spacing: 0.1em; margin-bottom: 10px; text-transform: uppercase;">Android • Java • SQLite</p>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">Comprehensive health app with medicine reminders, diet planning, and workout guidance. Built with an offline-first SQLite database for reliable access.</p>
+                            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                <a href="https://github.com/ADHITHYA9841/Health-Connect-v2.git" target="_blank" class="cyber-btn">
+                                    <i class="fab fa-github"></i> VIEW REPO
+                                </a>
+                                <a href="https://healthconnect-rho.vercel.app/" target="_blank" class="cyber-btn">
+                                    <i class="fas fa-external-link-alt"></i> LIVE DEMO
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project 3 -->
+                    <div class="timeline-item">
+                        <div class="project-card" style="padding: 2rem;">
+                            <h3 style="color: var(--accent-orange); margin-bottom: 0.5rem;">AI Document Summarizer</h3>
+                            <p style="color: #ccc; font-size: 0.7rem; letter-spacing: 0.1em; margin-bottom: 10px; text-transform: uppercase;">Gemini API • NLP • Python</p>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">Document-based AI summarization system using the Gemini API to generate context-aware summaries from PDFs and text.</p>
+                            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                <a href="https://github.com/ADHITHYA9841/Ai-summarizer.git" target="_blank" class="cyber-btn">
+                                    <i class="fab fa-github"></i> VIEW REPO
+                                </a>
+                                <a href="#" class="cyber-btn">
+                                    <i class="fas fa-external-link-alt"></i> LIVE DEMO
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project 4 -->
+                    <div class="timeline-item">
+                        <div class="project-card" style="padding: 2rem;">
+                            <h3 style="color: var(--accent-orange); margin-bottom: 0.5rem;">Weather Flow – Real-Time Weather</h3>
+                            <p style="color: #ccc; font-size: 0.7rem; letter-spacing: 0.1em; margin-bottom: 10px; text-transform: uppercase;">API Integration • Web Technologies</p>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">Fetches real-time meteorological data using a public weather API. Features dynamic UI updates and efficient API handling for responsive visualization.</p>
+                            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                <a href="https://github.com/ADHITHYA9841/weatherflow.git" target="_blank" class="cyber-btn">
+                                    <i class="fab fa-github"></i> VIEW REPO
+                                </a>
+                                <a href="#" class="cyber-btn">
+                                    <i class="fas fa-external-link-alt"></i> LIVE DEMO
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements -->
+        <section class="section" id="achievements">
+            <div class="glass-card">
+                <h2 class="section-title">Achievements</h2>
+                <div class="skills-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                    <div class="project-card" style="padding: 1.5rem;">
+                        <img src="vibeathon.jpg" alt="Vibeathon" style="width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem;">
+                        <h3 style="font-size: 1rem; color: var(--accent-cyan);">1st Place - Vibeathon</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">VelTech Cyber Catalyst 2026</p>
+                    </div>
+                    <div class="project-card" style="padding: 1.5rem;">
+                        <img src="pixcel_craft.jpg" alt="Pixcel Craft" style="width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem;">
+                        <h3 style="font-size: 1rem; color: var(--accent-cyan);">2nd Place - Pixcel Craft</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">NEXGEN AI’26 RAMCO</p>
+                    </div>
+                    <div class="project-card" style="padding: 1.5rem;">
+                        <div style="height: 180px; background: rgba(34, 211, 238, 0.05); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                            <i class="fas fa-trophy" style="font-size: 3rem; color: var(--accent-cyan);"></i>
+                        </div>
+                        <h3 style="font-size: 1rem; color: var(--accent-cyan);">2nd Place - Codebreach</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">OWASP KARE Battle</p>
+                    </div>
+                    <div class="project-card" style="padding: 1.5rem;">
+                        <img src="software_freedom.jpg" alt="Software Freedom" style="width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem;">
+                        <h3 style="font-size: 1rem; color: var(--accent-cyan);">2nd Place - SFF 3.0</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">Open Source Society KARE</p>
+                    </div>
+                    <div class="project-card" style="padding: 1.5rem;">
+                        <img src="appointment.jpg" alt="Appointment" style="width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem;">
+                        <h3 style="font-size: 1rem; color: var(--accent-cyan);">Technical Lead Appointment</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">OWASP KARE Leadership Selection</p>
+                    </div>
+                    <div class="project-card" style="padding: 1.5rem;">
+                        <img src="kare_ctf.jpg" alt="KARE CTF" style="width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem;">
+                        <h3 style="font-size: 1rem; color: var(--accent-cyan);">Wall of Fame - KARE CTF</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">Cybernerds KARE 2.0 Round 1</p>
+                    </div>
+                    <div class="project-card" style="padding: 1.5rem;">
+                        <img src="google_cert.jpg" alt="Google Cert" style="width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem;">
+                        <h3 style="font-size: 1rem; color: var(--accent-cyan);">Google Play Certification</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">Google Developers Directory</p>
+                    </div>
+                    <div class="project-card" style="padding: 1.5rem;">
+                        <div style="height: 180px; background: rgba(129, 140, 248, 0.05); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                            <i class="fas fa-laptop-code" style="font-size: 3rem; color: var(--accent-purple);"></i>
+                        </div>
+                        <h3 style="font-size: 1rem; color: var(--accent-cyan);">Workshops & Bootcamps</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">GeekFest’24, Figma, & AI Tools</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section" id="contact">
+            <div class="contact-header" style="text-align: center; margin-bottom: 4rem;">
+                <span class="subtitle" style="font-size: 0.8rem; border: 1px solid var(--accent-orange); padding: 5px 15px; border-radius: 20px;">CONTACT</span>
+                <h1 class="title" style="margin-top: 1.5rem;">Let's <span style="color: var(--accent-orange); -webkit-text-fill-color: var(--accent-orange);">Work Together</span></h1>
+                <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">Have a project in mind or want to collaborate? Drop me a message — I'll get back to you soon!</p>
+            </div>
+
+            <div class="contact-grid" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+                <!-- Center Column: Info -->
+                <div class="contact-info" style="max-width: 800px; width: 100%;">
+                    <h2 style="margin-bottom: 1.5rem; font-family: 'Outfit';">Get In Touch</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 3rem; font-size: 0.9rem; line-height: 1.6; max-width: 600px; margin-left: auto; margin-right: auto;">Whether you have a project idea, want to collaborate on security research, or just want to say hi — my inbox is always open!</p>
+                    
+                    <div class="social-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; width: 100%;">
+                        <a href="mailto:madhithya09@gmail.com" class="social-card-item" style="justify-content: flex-start; text-align: left;">
+                            <div class="icon-box" style="background: rgba(249, 115, 22, 0.1);"><i class="fas fa-envelope"></i></div>
+                            <div class="card-details">
+                                <span class="label">Email</span>
+                                <span class="value">madhithya09@gmail.com</span>
+                            </div>
+                        </a>
+                        <a href="https://github.com/ADHITHYA9841" target="_blank" class="social-card-item" style="justify-content: flex-start; text-align: left;">
+                            <div class="icon-box" style="background: rgba(255, 255, 255, 0.05);"><i class="fab fa-github"></i></div>
+                            <div class="card-details">
+                                <span class="label">GitHub</span>
+                                <span class="value">github.com/ADHITHYA9841</span>
+                            </div>
+                        </a>
+                        <a href="https://www.linkedin.com/in/mangalampeta-adhithya-a204042b4" target="_blank" class="social-card-item" style="justify-content: flex-start; text-align: left;">
+                            <div class="icon-box" style="background: rgba(0, 119, 181, 0.1);"><i class="fab fa-linkedin"></i></div>
+                            <div class="card-details">
+                                <span class="label">LinkedIn</span>
+                                <span class="value">linkedin.com/in/adhithya</span>
+                            </div>
+                        </a>
+                        <a href="https://wa.me/918555854949" target="_blank" class="social-card-item" style="justify-content: flex-start; text-align: left;">
+                            <div class="icon-box" style="background: rgba(37, 211, 102, 0.1);"><i class="fab fa-whatsapp"></i></div>
+                            <div class="card-details">
+                                <span class="label">WhatsApp</span>
+                                <span class="value">+91 85558 54949</span>
+                            </div>
+                        </a>
+                        <a href="https://www.researchgate.net/profile/Adhithya-Mangalampeta?ev=hdr_xprf" target="_blank" class="social-card-item" style="justify-content: flex-start; text-align: left;">
+                            <div class="icon-box" style="background: rgba(0, 204, 204, 0.1); color: #00cccc;"><i class="fas fa-graduation-cap"></i></div>
+                            <div class="card-details">
+                                <span class="label">ResearchGate</span>
+                                <span class="value">Adhithya Mangalampeta</span>
+                            </div>
+                        </a>
+                        <a href="https://www.credly.com/users/mangalampeta-adhithya.b8881015" target="_blank" class="social-card-item" style="justify-content: flex-start; text-align: left;">
+                            <div class="icon-box" style="background: rgba(255, 131, 0, 0.1); color: #ff8300;"><i class="fas fa-award"></i></div>
+                            <div class="card-details">
+                                <span class="label">Credly</span>
+                                <span class="value">M. Adhithya</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <p class="copyright" style="margin-top: 6rem; color: var(--text-secondary); font-size: 0.8rem; text-align: center;">© 2026 Mangalampeta Adhithya</p>
+        </section>
+
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modalImg">
+        <div id="caption"></div>
+    </div>
+
+    <!-- Scripts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
